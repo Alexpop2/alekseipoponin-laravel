@@ -12,7 +12,7 @@ export default {
         links: [
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aleksei-poponin-495465ab', icon: 'fa-brands fa-linkedin' },
             { label: 'GitHub', href: 'https://github.com/Alexpop2', icon: 'fa-brands fa-github' },
-            { label: 'Email', href: 'mailto:alekseipoponin@alekseipoponin.com', icon: 'fa-solid fa-envelope' },
+            { label: 'Email', href: 'mailto:post@alekseipoponin.com', icon: 'fa-solid fa-envelope' },
         ],
     },
 
@@ -144,7 +144,7 @@ export default {
     ],
 
     contact: {
-        email: 'alekseipoponin@alekseipoponin.com',
+        email: 'post@alekseipoponin.com',
         location: 'Amsterdam, Netherlands',
         map: { lat: 52.3676, lng: 4.9041, zoom: 12 },
     },

@@ -26,7 +26,7 @@ a prerequisite for deploying, since Laravel 13 needs PHP ≥ 8.3 and the server 
 - Redesign that keeps the original layout and character (see Design) and evolves it.
 - Updated content: Amsterdam, nina.care, OpenD2K, 12+ years, new title.
 - Google Maps replaced by OpenStreetMap; the hard-coded Google Maps API key is gone from the code.
-- Contact form keeps working (sends to alekseipoponin@alekseipoponin.com via the existing mail server).
+- Contact form keeps working (sends to post@alekseipoponin.com via the existing mail server).
 - All page text lives in one data file so future content edits don't touch components.
 
 ## Non-goals
@@ -132,7 +132,7 @@ target URLs, in which case use the direct URLs.
   marker on a specific address (a subtle city marker is fine), grayscale-styled tiles (CSS filter) to
   match the palette, required OSM attribution visible.
 - "Location: Amsterdam, Netherlands", email link.
-- Contact form: name, email, message → POST `/mail` → mail to alekseipoponin@alekseipoponin.com,
+- Contact form: name, email, message → POST `/mail` → mail to post@alekseipoponin.com,
   flash success message (as today).
 
 ## Decisions made by the builder (Claude) — user may override

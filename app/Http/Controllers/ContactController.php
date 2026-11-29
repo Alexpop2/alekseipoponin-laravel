@@ -18,7 +18,7 @@ class ContactController extends Controller
         }
 
         try {
-            Mail::to('alekseipoponin@alekseipoponin.com')->send(new ContactMessage(
+            Mail::to('post@alekseipoponin.com')->send(new ContactMessage(
                 $request->string('name')->toString(),
                 $request->string('email')->toString(),
                 $request->string('message')->toString(),

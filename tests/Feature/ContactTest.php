@@ -47,7 +47,7 @@ class ContactTest extends TestCase
             ->assertRedirect('/')
             ->assertSessionHas('message', 'Your message has been sent');
 
-        Mail::assertSent(ContactMessage::class, fn (ContactMessage $m) => $m->hasTo('alekseipoponin@alekseipoponin.com')
+        Mail::assertSent(ContactMessage::class, fn (ContactMessage $m) => $m->hasTo('post@alekseipoponin.com')
             && $m->hasReplyTo($email)
             && $m->hasFrom('noreply@alekseipoponin.com')
             && $m->senderName === 'Алексей');

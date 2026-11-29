@@ -14,11 +14,11 @@ class ContentTest extends TestCase
         $this->assertFileExists($path);
         $content = file_get_contents($path);
 
-        foreach (['Senior Full Stack Web Developer', '12+', 'Amsterdam', 'nina.care', 'au pairs & babysitters', 'OpenD2K', '2014 — 2024', 'Inertia.js'] as $needle) {
+        foreach (['Senior Full Stack Web Developer', '12+', 'Amsterdam', 'nina.care', 'au pairs & babysitters', 'post@alekseipoponin.com', 'OpenD2K', '2014 — 2024', 'Inertia.js'] as $needle) {
             $this->assertStringContainsString($needle, $content);
         }
 
-        foreach (['facebook', 'tel:', '+90', 'primakovreadings', 'patience', 'coopnotes'] as $forbidden) {
+        foreach (['facebook', 'tel:', '+90', 'primakovreadings', 'patience', 'coopnotes', 'alekseipoponin@alekseipoponin.com'] as $forbidden) {
             $this->assertStringNotContainsStringIgnoringCase($forbidden, $content);
         }
     }
