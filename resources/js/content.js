@@ -8,7 +8,7 @@ export default {
         years: '12+',
         bioShort:
             'Full-stack developer with 12+ years of experience. Building the web at nina.care; native C++ game engines in my spare time.',
-        photo: '/assets/aleksei_poponin.png',
+        photo: '/assets/aleksei_poponin.webp',
         links: [
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aleksei-poponin-495465ab', icon: 'fa-brands fa-linkedin' },
             { label: 'GitHub', href: 'https://github.com/Alexpop2', icon: 'fa-brands fa-github' },

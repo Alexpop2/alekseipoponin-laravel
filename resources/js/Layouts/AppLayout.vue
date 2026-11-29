@@ -6,7 +6,7 @@ defineProps({ title: { type: String, default: '' } });
 
 <template>
     <Head :title="title" />
-    <div class="min-h-screen px-4 pt-4 pb-28 sm:px-6 lg:flex lg:items-center lg:py-0">
+    <main class="min-h-screen px-4 pt-4 pb-28 sm:px-6 lg:flex lg:items-center lg:py-0">
         <slot />
-    </div>
+    </main>
 </template>

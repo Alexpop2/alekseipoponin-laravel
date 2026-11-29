@@ -5,13 +5,18 @@ const props = defineProps({
     lat: { type: Number, required: true },
     lng: { type: Number, required: true },
     zoom: { type: Number, default: 12 },
-    visible: { type: Boolean, default: true },
+    visible: { type: Boolean, default: false },
 });
 
 const el = ref(null);
 let map;
+let starting = false;
 
-onMounted(async () => {
+// Load Leaflet and tiles only once the Contact section is actually shown (desktop: panel active;
+// mobile: scrolled into view), so the first page load stays light.
+async function init() {
+    if (map || starting || !el.value) return;
+    starting = true;
     const L = (await import('leaflet')).default;
     await import('leaflet/dist/leaflet.css');
 
@@ -21,12 +26,18 @@ onMounted(async () => {
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
     L.circleMarker([props.lat, props.lng], { radius: 7, color: '#ffffff', weight: 2, fillColor: '#111111', fillOpacity: 1 }).addTo(map);
-});
+}
 
-// Leaflet measures its container on init; re-measure when a hidden panel becomes visible.
+onMounted(() => props.visible && init());
+
+// Leaflet measures its container on init; re-measure after the panel fade-in finishes.
 watch(
     () => props.visible,
-    (v) => v && setTimeout(() => map?.invalidateSize(), 320),
+    (v) => {
+        if (!v) return;
+        if (!map) init();
+        setTimeout(() => map?.invalidateSize(), 320);
+    },
 );
 
 onBeforeUnmount(() => map?.remove());

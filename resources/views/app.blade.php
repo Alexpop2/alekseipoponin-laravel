@@ -30,6 +30,8 @@
     <meta name="msapplication-TileColor" content="#111111">
     <meta name="theme-color" content="#1b1e23">
 
+    <link rel="preload" as="image" href="/assets/aleksei_poponin.webp" fetchpriority="high">
+
     @fonts
     @vite('resources/js/app.js')
     @inertiaHead

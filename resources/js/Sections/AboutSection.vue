@@ -30,7 +30,6 @@ const findMe = person.links.filter((l) => l.href.startsWith('http'));
             as="button"
             type="button"
             class="group min-h-[170px] p-0! text-left min-[420px]:row-span-2 md:col-span-2"
-            :aria-label="`${opend2k.title}: see projects`"
             @click="emit('navigate', 'projects')"
         >
             <img

@@ -20,7 +20,7 @@ const items = [
                 <button
                     type="button"
                     class="flex flex-col items-center px-5 py-2.5 text-sm transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-ink"
-                    :class="modelValue === item.id ? 'font-semibold text-ink' : 'text-stone-500'"
+                    :class="modelValue === item.id ? 'font-semibold text-ink' : 'text-stone-600'"
                     :aria-current="modelValue === item.id ? 'true' : undefined"
                     @click="emit('update:modelValue', item.id)"
                 >
