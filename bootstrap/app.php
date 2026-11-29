@@ -17,6 +17,19 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Expired CSRF token (form left open too long): send the visitor back with a fresh token
+        // instead of Inertia's raw "Page Expired" modal.
+        // (Laravel converts TokenMismatchException into an HTTP 419 before render callbacks run.)
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, Request $request) {
+            if ($e->getStatusCode() !== 419) {
+                return null;
+            }
+
+            return back()
+                ->withErrors(['message' => 'Your session expired. Please press Send again.'])
+                ->withInput($request->except('_token'));
+        });
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
