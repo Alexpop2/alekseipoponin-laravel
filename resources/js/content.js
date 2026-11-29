@@ -129,8 +129,8 @@ export default {
                 { src: '/assets/projects/reb.png', alt: 'REB statistics graphs' },
             ],
             links: [
-                { label: 'imemo.ru', href: 'https://t.ly/fN8m' },
-                { label: 'REB statistics', href: 'https://t.ly/-PVY' },
+                { label: 'imemo.ru', href: 'https://www.imemo.ru/' },
+                { label: 'REB statistics', href: 'https://new.imemo.ru/en/rebstat' },
             ],
         },
         {
@@ -139,7 +139,7 @@ export default {
             kind: 'Website',
             summary: 'Analysis and Forecasting. IMEMO Journal. Website development.',
             images: [{ src: '/assets/projects/afjournal.png', alt: 'afjournal.ru website' }],
-            links: [{ label: 'afjournal.ru', href: 'https://t.ly/sbr3' }],
+            links: [{ label: 'afjournal.ru', href: 'https://www.afjournal.ru/' }],
         },
     ],
 
