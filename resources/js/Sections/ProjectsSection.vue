@@ -12,11 +12,10 @@ const byId = Object.fromEntries(content.projects.map((p) => [p.id, p]));
 <template>
     <SectionHeading id="projects-heading">Projects</SectionHeading>
 
-    <div class="grid grid-cols-1 gap-2.5 md:grid-cols-4 md:auto-rows-[minmax(110px,auto)]">
-        <ProjectTile :project="byId.opend2k" size="featured" class="md:col-span-3 md:row-span-3" />
-        <ProjectTile :project="byId.ninacare" size="tall" class="md:row-span-3" />
-        <ProjectTile :project="byId.imemo" size="wide" class="md:col-span-2 md:row-span-2" />
-        <ProjectTile :project="byId.afjournal" size="small" class="md:row-span-2" />
-        <ProjectTile :project="byId.coopnotes" size="small" class="md:row-span-2" />
+    <div class="grid grid-cols-1 gap-2.5 md:grid-cols-4">
+        <ProjectTile :project="byId.opend2k" size="featured" class="md:col-span-4 md:h-[320px]" />
+        <ProjectTile :project="byId.ninacare" size="band" class="md:col-span-4" />
+        <ProjectTile :project="byId.imemo" size="wide" class="md:col-span-3" />
+        <ProjectTile :project="byId.afjournal" size="small" />
     </div>
 </template>

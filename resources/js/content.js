@@ -141,14 +141,6 @@ export default {
             images: [{ src: '/assets/projects/afjournal.png', alt: 'afjournal.ru website' }],
             links: [{ label: 'afjournal.ru', href: 'https://t.ly/sbr3' }],
         },
-        {
-            id: 'coopnotes',
-            title: 'Coopnotes',
-            kind: 'Side project',
-            summary: 'Share your notes with other users.',
-            images: [{ src: '/assets/projects/coopnotes.png', alt: 'Coopnotes app' }],
-            links: [{ label: 'Coopnotes', href: 'https://t.ly/Mzsc' }],
-        },
     ],
 
     contact: {

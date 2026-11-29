@@ -4,7 +4,7 @@ import Tile from './Tile.vue';
 
 const props = defineProps({
     project: { type: Object, required: true },
-    size: { type: String, default: 'small' }, // featured | tall | wide | small
+    size: { type: String, default: 'small' }, // featured | band | wide | small
 });
 
 const open = ref(false);
@@ -36,17 +36,24 @@ const primary = p.links[0];
         </div>
     </Tile>
 
-    <!-- Tall dark: current job -->
-    <Tile v-else-if="size === 'tall'" dark class="flex min-h-[180px] flex-col justify-between p-4!">
-        <div>
-            <span class="text-xs text-stone-400">{{ p.kind }} · {{ p.years }}</span>
-            <h3 class="mt-1 text-xl font-semibold">{{ p.title }}</h3>
-        </div>
-        <div class="mt-4 text-sm">
-            <p class="text-stone-300">{{ p.role }}</p>
-            <p class="mt-2 text-stone-400">{{ p.summary }}</p>
-            <a :href="primary.href" target="_blank" rel="noopener" class="mt-3 inline-block text-paper underline-offset-2 hover:underline">
-                {{ primary.label }} <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[10px]" aria-hidden="true"></i>
+    <!-- Band: current job, a horizontal dark strip -->
+    <Tile v-else-if="size === 'band'" dark class="p-4! sm:p-5!">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div class="shrink-0">
+                <span class="text-xs text-stone-400">{{ p.kind }} · {{ p.years }}</span>
+                <h3 class="text-2xl font-semibold leading-tight">{{ p.title }}</h3>
+            </div>
+            <div class="min-w-0 flex-1 text-sm sm:border-l sm:border-white/15 sm:pl-6">
+                <p class="font-medium text-paper">{{ p.role }}</p>
+                <p class="text-stone-400">{{ p.summary }}</p>
+            </div>
+            <a
+                :href="primary.href"
+                target="_blank"
+                rel="noopener"
+                class="self-start rounded-full border border-white/40 px-3 py-1 text-xs whitespace-nowrap transition-colors hover:bg-paper hover:text-ink sm:self-center"
+            >
+                Visit {{ primary.label }} <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[10px]" aria-hidden="true"></i>
             </a>
         </div>
     </Tile>
