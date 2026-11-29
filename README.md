@@ -28,7 +28,7 @@ All text (bio, jobs, education, skills, projects, links, map location) lives in
 - Needs PHP ≥ 8.3 (Laravel 13).
 - Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://alekseipoponin.com`, and the SMTP `MAIL_*` settings
   for the mail server in `.env`.
-- Deploy: `composer install --no-dev -o && npm ci && npm run build && php artisan optimize`.
+- Deploy: push to `dev`, then on the server run `~/alekseipoponin-laravel/deploy.sh`.
 
 Design and plan: `docs/superpowers/specs/2026-11-29-website-redesign-design.md`,
 `docs/superpowers/plans/2026-11-29-website-redesign.md`.
