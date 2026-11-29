@@ -1,0 +1,43 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+
+const props = defineProps({
+    lat: { type: Number, required: true },
+    lng: { type: Number, required: true },
+    zoom: { type: Number, default: 12 },
+    visible: { type: Boolean, default: true },
+});
+
+const el = ref(null);
+let map;
+
+onMounted(async () => {
+    const L = (await import('leaflet')).default;
+    await import('leaflet/dist/leaflet.css');
+
+    map = L.map(el.value, { scrollWheelZoom: false, attributionControl: true }).setView([props.lat, props.lng], props.zoom);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    L.circleMarker([props.lat, props.lng], { radius: 7, color: '#ffffff', weight: 2, fillColor: '#111111', fillOpacity: 1 }).addTo(map);
+});
+
+// Leaflet measures its container on init; re-measure when a hidden panel becomes visible.
+watch(
+    () => props.visible,
+    (v) => v && setTimeout(() => map?.invalidateSize(), 320),
+);
+
+onBeforeUnmount(() => map?.remove());
+</script>
+
+<template>
+    <div ref="el" class="osm-map h-full w-full bg-stone-200" role="region" aria-label="Map of Amsterdam"></div>
+</template>
+
+<style scoped>
+.osm-map :deep(.leaflet-tile-pane) {
+    filter: grayscale(1) contrast(0.95) brightness(1.03);
+}
+</style>
