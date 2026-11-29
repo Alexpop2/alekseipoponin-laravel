@@ -11,7 +11,7 @@ composer install --no-dev --optimize-autoloader --no-interaction --quiet
 npm ci --no-audit --no-fund --loglevel=error
 npm run build
 
-chmod -R ug+rwX storage bootstrap/cache
+find storage bootstrap/cache -user "$(id -u)" -exec chmod ug+rwX {} +
 php artisan optimize:clear >/dev/null
 php artisan optimize
 
