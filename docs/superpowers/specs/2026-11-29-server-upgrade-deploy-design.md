@@ -25,8 +25,8 @@ accepted.
   - `azizsystem.alekseipoponin.ru` → php, `~/azizsystem`. Drop.
   - `coopnotes.app` → php, `~/coopnotes`. Drop.
   - `gitc.alekseipoponin.com` → php, `~/gangs-in-the-city`. Drop.
-  - `kalmykservice.kalmykia.su` → proxy to :5001 / :8020, certs in `/root/ssl-certs/`. **Awaiting
-    Aleksei's confirmation** (may belong to someone else).
+  - `kalmykservice.kalmykia.su` → proxy to :5001 / :8020, certs in `/root/ssl-certs/`. Drop
+    (confirmed by Aleksei).
   - Not served but present: `~/easypayment`, `~/imemo-laravel-test`. Drop.
 - Current site deploy: git clone of `github.com/Alexpop2/alekseipoponin-laravel` in
   `~/alekseipoponin-laravel`, `.env` with `APP_ENV=production`, mail via SMTP
@@ -72,7 +72,8 @@ accepted.
 2. Temporary rule `/etc/sudoers.d/90-claude-temp`: `alex ALL=(ALL) NOPASSWD:ALL` (Aleksei runs one
    command via `! ssh -t ...`). Removed in the final step.
 3. OK to push `dev` to GitHub.
-4. Confirmed drop list (kalmykservice decision).
+4. Drop list confirmed: azizsystem, coopnotes, gitc, kalmykservice (+ easypayment, imemo-laravel-test
+   dirs). alekseipoponin.ru: awaiting answer.
 
 ### 1. Backup (before touching anything)
 - Into `/root/backup-2026-11-29/`, then copied to the Mac (scratchpad → a folder Aleksei names, default
@@ -131,8 +132,37 @@ accepted.
 - Everything runs over ssh as `alex` with sudo.
 - If a release upgrade fails mid-way and can't be repaired quickly, restore the snapshot and stop.
 
+## Builder's calls (Aleksei may override)
+
+- **Unlisted things** (docker containers, crontabs, :3000 process, MySQL DBs, other users' homes and
+  mailboxes, FTP accounts): with sudo, inventory everything first; anything not clearly belonging to a
+  dropped app goes to Aleksei in **one** list before clean-up starts. Nothing unexplained is deleted.
+- **Mail baseline before the upgrade:** send a test mail to an outside address and from outside to post@
+  *before* any change, and record the result (incl. DKIM/SPF headers). Verification after the upgrade
+  means "at least as good as before". Fixing pre-existing deliverability problems is out of scope; report
+  them.
+- **Reboot safety:** before each reboot, check netplan config and that sshd is enabled; keep a second
+  ssh session open during upgrades; run upgrades in `tmux`.
+
 ## Left to the builder
 
 - Exact command sequences, ordering inside each phase, how checks are scripted.
 - Whether MySQL/redis/docker are removed after inspecting what (if anything) still uses them —
   recorded as rulings.
+
+## Outcome (2026-11-30)
+
+- Ubuntu 26.04.1 LTS (kernel 7.0), PHP 8.5, Node 22 (Ubuntu package), Composer 2.11. Site deployed with
+  `deploy.sh`; HTTPS for alekseipoponin.com **and www** (certificate expanded), gzip + asset caching.
+- Removed after backup (`~/Backups/server-2026-11-29` on the Mac, `/root/backup-2026-11-29` on the server):
+  sites alekseipoponin.ru, azizsystem, coopnotes, gitc, kalmykservice; apps easypayment,
+  imemo-laravel-test; MySQL, Redis, Docker, vsftpd, PHP 8.0/8.1, pm2, stale apt sources; unused certificates.
+- Dovecot 2.3 → 2.4: config rewritten (`/etc/dovecot/local.conf`; old config in
+  `/root/dovecot-2.3-config-2026-11-30`). `mail_inbox_path = .` keeps INBOX in the Maildir root.
+- opendkim: socket moved back to `inet:8891@localhost` (26.04 ignores `/etc/default/opendkim`).
+- OpenVPN 2.7: added `data-ciphers … :AES-256-CBC` so old profiles still connect.
+- **L2TP/IPsec disabled**: Ubuntu's libreswan 5.2 has no IKEv1, which L2TP needs. Old build + configs in
+  `/root/libreswan-local-backup-2026-11-30.tgz`. OpenVPN remains.
+- Mail baseline (before = after): SPF pass, reverse DNS (iprev) fail, DKIM on locally-submitted mail none;
+  contact-form mail is DKIM-signed.
+- Temporary sudo rule removed.
