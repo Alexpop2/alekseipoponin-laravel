@@ -92,11 +92,10 @@ export default {
                 'Native open-source rebuild of Dune 2000 (1998). C++20 · SDL3 · Metal / D3D12 / Vulkan. macOS, Windows, Linux, Android, iOS.',
             images: [{ src: '/assets/projects/opend2k-3d.jpg', alt: 'OpenD2K 3D mode at dusk' }],
             aboutImage: { src: '/assets/projects/opend2k-night.jpg', alt: 'OpenD2K Enhanced 2D mode at night' },
-            version: '0.0.3',
             links: [
                 { label: 'Trailer', href: 'https://www.youtube.com/watch?v=pWEZdnSceE8', icon: 'fa-solid fa-play' },
                 { label: 'GitHub', href: 'https://github.com/OpenD2K/opend2k', icon: 'fa-brands fa-github' },
-                { label: 'v0.0.3', href: 'https://github.com/OpenD2K/opend2k/releases/latest', icon: 'fa-solid fa-download' },
+                { label: 'Download', href: 'https://github.com/OpenD2K/opend2k/releases/latest', icon: 'fa-solid fa-download' },
             ],
             credit: 'Original game art © Westwood Studios / Electronic Arts',
         },

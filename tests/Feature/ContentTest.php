@@ -18,7 +18,7 @@ class ContentTest extends TestCase
             $this->assertStringContainsString($needle, $content);
         }
 
-        foreach (['facebook', 'tel:', '+90', 'primakovreadings', 'patience', 'coopnotes', 'alekseipoponin@alekseipoponin.com', 't.ly/'] as $forbidden) {
+        foreach (['facebook', 'tel:', '+90', 'primakovreadings', 'patience', 'coopnotes', 'alekseipoponin@alekseipoponin.com', 't.ly/', 'v0.0.', "version:"] as $forbidden) {
             $this->assertStringNotContainsStringIgnoringCase($forbidden, $content);
         }
     }
