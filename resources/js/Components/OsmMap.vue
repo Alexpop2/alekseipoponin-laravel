@@ -25,6 +25,7 @@ async function init() {
         maxZoom: 18,
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     }).addTo(map);
+    map.attributionControl.setPrefix(false); // drop the "Leaflet" credit; the OSM credit is required and stays
     L.circleMarker([props.lat, props.lng], { radius: 7, color: '#ffffff', weight: 2, fillColor: '#111111', fillOpacity: 1 }).addTo(map);
 }
 
@@ -50,5 +51,18 @@ onBeforeUnmount(() => map?.remove());
 <style scoped>
 .osm-map :deep(.leaflet-tile-pane) {
     filter: grayscale(1) contrast(0.95) brightness(1.03);
+}
+
+.osm-map :deep(.leaflet-control-attribution) {
+    background: rgba(245, 245, 244, 0.7);
+    color: #a8a29e;
+    font-size: 9px;
+    line-height: 1.4;
+    padding: 0 5px;
+    border-top-left-radius: 6px;
+}
+
+.osm-map :deep(.leaflet-control-attribution a) {
+    color: #a8a29e;
 }
 </style>
