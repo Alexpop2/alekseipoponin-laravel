@@ -17,6 +17,7 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: var(--color-night-3);
 }
 
 body {
