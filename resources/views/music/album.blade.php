@@ -71,9 +71,13 @@
             @endif
 
             @if ($album['sent'])
-                <p class="mt-4 max-w-prose text-sm text-stone-400">
-                    Also sent to {{ collect($album['sent'])->join(', ', ' and ') }}. Search there for “{{ $album['artist'] }}”; it can take a few days to appear.
-                </p>
+                <h2 class="mt-8 mb-1 text-lg font-semibold">On other platforms</h2>
+                <p class="mb-3 text-stone-300">Search for <strong class="font-semibold text-orange-200">{{ $album['artist'] }}</strong>. New stores can take a few days to show the album.</p>
+                <ul class="flex flex-wrap gap-2">
+                    @foreach ($album['sent'] as $name)
+                        <li class="rounded-md px-3 py-1.5 text-sm text-stone-300 ring-1 ring-white/10">{{ $name }}</li>
+                    @endforeach
+                </ul>
             @endif
 
             <h2 class="mt-10 mb-2 text-lg font-semibold">Tracks</h2>

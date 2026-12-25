@@ -22,6 +22,7 @@ class MusicPageTest extends TestCase
         foreach (config('music.albums.sands-of-war.soon') as $store) {
             $page->assertSee($store['name']);
         }
+        $page->assertSee('On other platforms')->assertSee('Amazon Music');
         foreach (['.webp', '.jpg', '-blur.webp'] as $end) {
             $this->assertFileExists(public_path('assets/music/sands-of-war'.$end));
         }
