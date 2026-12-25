@@ -17,7 +17,10 @@ const findMe = person.links.filter((l) => l.href.startsWith('http'));
 
     <div class="grid auto-rows-[minmax(64px,auto)] grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 md:grid-cols-3">
         <Tile class="min-[420px]:col-span-2 md:col-span-3">
-            <p class="text-[15px] leading-relaxed text-stone-700">{{ person.bioShort }}</p>
+            <p class="text-[15px] leading-relaxed text-stone-700">
+                {{ person.bioShort }} {{ person.bioAlbum.before }}
+                <a :href="person.bioAlbum.href" class="font-medium text-ink underline underline-offset-2 hover:no-underline">{{ person.bioAlbum.title }}</a>.
+            </p>
         </Tile>
 
         <Tile dark class="flex flex-col justify-between md:row-span-2">

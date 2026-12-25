@@ -8,6 +8,7 @@ export default {
         years: '12+',
         bioShort:
             'Full-stack developer with 12+ years of experience. Building the web at nina.care; native C++ game engines in my spare time.',
+        bioAlbum: { before: 'I also released an album,', title: 'Sands of War', href: '/music/sands-of-war' },
         photo: '/assets/aleksei_poponin.webp',
         links: [
             { label: 'LinkedIn', href: 'https://linkedin.com/in/aleksei-poponin-495465ab', icon: 'fa-brands fa-linkedin' },
