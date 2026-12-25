@@ -82,6 +82,14 @@ export default {
         'Cameraman and video editor with polit.ru',
     ],
 
+    music: {
+        title: 'Sands of War',
+        kind: 'Album · 2026',
+        summary: 'My soundtrack for the OpenD2K videos: nine instrumental tracks. On Spotify, Apple Music, YouTube Music, TIDAL and Deezer.',
+        cover: '/assets/music/sands-of-war.webp',
+        href: '/music/sands-of-war',
+    },
+
     projects: [
         {
             id: 'opend2k',
@@ -96,7 +104,6 @@ export default {
                 { label: 'Trailer', href: 'https://www.youtube.com/watch?v=pWEZdnSceE8', icon: 'fa-solid fa-play' },
                 { label: 'GitHub', href: 'https://github.com/OpenD2K/opend2k', icon: 'fa-brands fa-github' },
                 { label: 'Download', href: 'https://github.com/OpenD2K/opend2k/releases/latest', icon: 'fa-solid fa-download' },
-                { label: 'Music', href: '/music/sands-of-war', icon: 'fa-solid fa-music' },
                 { label: 'Sponsor', href: 'https://github.com/sponsors/Alexpop2', icon: 'fa-solid fa-heart' },
             ],
             credit: 'Original game art © Westwood Studios / Electronic Arts',
